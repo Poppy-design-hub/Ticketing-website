@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Discover Amazing Events</title>
+    <link rel="stylesheet" href="event.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">EventHub</div>
+        <ul class="nav-links">
+            <li><a href="#events">Browse Events</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-btn">Create Event</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Discover Amazing Events</h1>
+        <p>Find and book tickets for concerts, conferences, workshops, and more</p>
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="Search for events, artists, or venues..." id="searchInput">
+            <button class="search-btn" onclick="searchEvents()">Search</button>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <button class="filter-btn active" onclick="filterEvents('all')">All Events</button>
+        <button class="filter-btn" onclick="filterEvents('music')">Music</button>
+        <button class="filter-btn" onclick="filterEvents('conference')">Conferences</button>
+        <button class="filter-btn" onclick="filterEvents('workshop')">Workshops</button>
+        <button class="filter-btn" onclick="filterEvents('sports')">Sports</button>
+        <button class="filter-btn" onclick="filterEvents('arts')">Arts & Theater</button>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section" id="events">
+        <div class="section-header">
+            <h2>Upcoming Events</h2>
+            <p>Explore exciting events happening near you</p>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" class="modal-image" src="" alt="Event">
+                
+                <div class="modal-detail">
+                    <h3>📅 Date & Time</h3>
+                    <p id="modalDate"></p>
+                </div>
+
+                <div class="modal-detail">
+                    <h3>📍 Location</h3>
+                    <p id="modalLocation"></p>
+                </div>
+
+                <div class="modal-detail">
+                    <h3>ℹ️ About This Event</h3>
+                    <p id="modalDescription"></p>
+                </div>
+
+                <div class="ticket-selector">
+                    <span class="ticket-label">Tickets:</span>
+                    <div class="ticket-controls">
+                        <button class="ticket-btn" onclick="decreaseTickets()">-</button>
+                        <span class="ticket-count" id="ticketCount">1</span>
+                        <button class="ticket-btn" onclick="increaseTickets()">+</button>
+                    </div>
+                </div>
+
+                <div class="total-price">
+                    <span class="total-label">Total Price:</span>
+                    <span class="total-amount" id="totalPrice">$0</span>
+                </div>
+
+                <button class="register-btn" onclick="registerForEvent()">Register & Purchase Tickets</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        ✓ Successfully registered! Check your email for tickets.
+    </div>
+
+    <script src="event.js">    </script>
+</body>
+</html>
